@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+      <link rel="stylesheet" href="css/style.css" />
+      <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      />
+      <link rel="stylesheet" href="shop.html">
+      <link rel="stylesheet" href="index.html">
+    </head>
+    <body>
+      <nav class="navbar">
+        <h2>ASAS</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="icons">
+          <i class="fa-solid fa-user"></i>
+          <i class="fa-solid fa-cart-shopping"></i>
+        </div>
+      </nav>
+      <section class="shop">
+      <h1>Cart</h1>
+    </section>
+      
+      <div id="cart-container"></div>
+      <script src="js/main.js"></script>
+<script>
+const container = document.getElementById("cart-container");
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function renderCart() {
+    container.innerHTML = "";
+
+    cart.forEach((item, index) => {
+
+        container.innerHTML += `
+        <div class="cart-item">
+            <img src="${item.img}">
+            <p>${item.name}</p>
+            <span>$${item.price}</span>
+
+            <div class="quantity">
+                <button onclick="decrease(${index})">-</button>
+                <span id="qty-${index}">${item.quantity}</span>
+                <button onclick="increase(${index})">+</button>
+            </div>
+
+            <span id="subtotal-${index}">
+                $${item.price * item.quantity}
+            </span>
+
+            <span class="delete" onclick="removeItem(${index})">🗑</span>
+        </div>
+        `;
+    });
+}
+
+renderCart();
+function increase(i) {
+    cart[i].quantity++;
+    save();
+}
+
+function decrease(i) {
+    if (cart[i].quantity > 1) {
+        cart[i].quantity--;
+    }
+    save();
+}
+
+function removeItem(i) {
+    cart.splice(i, 1);
+    save();
+}
+function save() {
+    localStorage.setItem("cart", JSON.stringify(cart));
+    renderCart();
+}
+</script>
+</body>
+</html>
